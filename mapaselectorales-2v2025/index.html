@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si solo votara el grupo… Segunda vuelta 2025 por región | #MapasElectorales</title>
+<meta name="description" content="Estimaciones por grupo y región de la segunda vuelta presidencial de Chile 2025, con datos agrupados por mesa y local de votación (SERVEL) y Censo 2024. Vicente Inostroza, #MapasElectorales.">
+<meta property="og:title" content="Si solo votara el grupo… Segunda vuelta 2025 por región">
+<meta property="og:description" content="Estimaciones por grupo y región con datos agrupados por mesa y local de votación. #MapasElectorales">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --kast: #08306B; --jara: #980043; --ink: #111; --mute: #555; --line: #d6d6d6; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 'Fira Sans', system-ui, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
+.logo { display: block; height: 46px; width: auto; margin-bottom: 18px; }
+.kicker { font-size: 13px; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+h1 { font-weight: 500; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; margin: 0 0 12px; }
+.lede { max-width: 66ch; margin: 0 0 22px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.controls label { font-size: 13px; color: var(--mute); }
+select { font: inherit; padding: 8px 10px; border: 1px solid var(--ink); background: #fff; min-width: 18rem; max-width: 100%; }
+.btn { font: inherit; background: #fff; color: var(--ink); border: 1px solid var(--ink); padding: 7px 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { background: #f2f2f2; }
+.take { font-size: 20px; line-height: 1.45; max-width: 66ch; margin: 0 0 4px; }
+.take b { font-variant-numeric: tabular-nums; }
+.k { color: var(--kast); } .j { color: var(--jara); }
+.fuente { font-size: 13px; color: var(--mute); margin: 0 0 22px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-bottom: 22px; }
+.card { border: 1.5px solid var(--ink); padding: 18px; background: #fff; }
+.card h2 { font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+.sub { font-size: 13px; color: var(--mute); margin: 0 0 12px; }
+.viz { position: relative; min-height: 420px; }
+.tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.12); padding: 8px 10px; font-size: 13px; line-height: 1.4; min-width: 160px; z-index: 2; }
+.tip strong { display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; margin-top: 10px; }
+.sw { display: inline-block; width: 22px; height: 13px; border: 1px solid #111; vertical-align: -2px; margin-right: 4px; }
+.k1 { background: #6BAED6; } .k2 { background: #2171B5; } .k3 { background: #08306B; }
+.j1 { background: #DF65B0; } .j2 { background: #DD1C77; } .j3 { background: #980043; }
+.hatch { background: repeating-linear-gradient(135deg, #b8b8bc 0 3px, #fff 3px 6px); }
+.real { width: 3px; height: 14px; border: 0; background: #777; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--mute); border-bottom: 1.5px solid var(--ink); padding: 6px 8px; white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.n { text-align: right; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: #f4f4f4; } tbody tr.on { background: #e8eef7; }
+.dim { color: var(--mute); }
+.metgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+.metgrid h3 { font-size: 16px; font-weight: 600; color: #2171B5; margin: 0 0 4px; }
+.metgrid p { margin: 0 0 10px; }
+.refs { font-size: 13px; color: var(--mute); margin: 12px 0; }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+footer { font-size: 13px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="assets/logo_mapaselectorales.png" alt="#MapasElectorales">
+    <p class="kicker">#MapasElectorales · Segunda vuelta presidencial 2025</p>
+    <h1>Si solo votara el grupo…</h1>
+    <p class="lede">El 14 de diciembre de 2025 José Antonio Kast obtuvo <b id="votos">—</b> votos y se convirtió en el presidente más votado de la historia de Chile. Un año después, solo <b id="aprob">—</b>% aprueba su gestión según la Encuesta CEP N° 97 (octubre y noviembre de 2026). ¿Qué grupos lo eligieron por región? Elige un grupo y mira cómo se vería el mapa regional si solo ese grupo hubiera votado. Son datos agrupados por mesa y por local de votación, no conductas individuales.</p>
+  </header>
+
+  <div class="controls">
+    <label for="esc">Grupo</label>
+    <select id="esc" aria-label="Grupo"></select>
+    <button class="btn" type="button" data-step="-1" aria-label="Grupo anterior">←</button>
+    <button class="btn" type="button" data-step="1" aria-label="Grupo siguiente">→</button>
+  </div>
+
+  <p class="take" id="take">—</p>
+  <p class="fuente" id="fuente">—</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Ganador estimado por región</h2>
+      <p class="sub">Más intenso indica mayor ventaja. Pasa el cursor o toca una región para ver el detalle.</p>
+      <div class="viz" id="mapa"></div>
+      <div class="legend">
+        <span>Kast <i class="sw k1"></i>50-55% <i class="sw k2"></i>55-60% <i class="sw k3"></i>más de 60%</span>
+        <span>Jara <i class="sw j1"></i>50-55% <i class="sw j2"></i>55-60% <i class="sw j3"></i>más de 60%</span>
+        <span><i class="sw hatch"></i>Empate técnico (el intervalo de 90% cruza el 50%)</span>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Votación estimada de Kast por región</h2>
+      <p class="sub">Punto y cifra según el grupo elegido, con su intervalo de 90%. La marca gris es el resultado real de la región.</p>
+      <div class="viz" id="puntos"></div>
+      <div class="legend">
+        <span><i class="sw k3"></i>Gana Kast</span><span><i class="sw j3"></i>Gana Jara</span><span><i class="sw real"></i>Resultado real</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Todos los grupos, resultado nacional</h2>
+    <p class="sub">Toca una fila para verla en el mapa.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Dimensión</th><th>Grupo</th><th class="n">Kast</th><th class="n">Jara</th><th class="n">Regiones Kast</th><th class="n">Regiones Jara</th><th class="n">Empates técnicos</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:22px" id="metodologia">
+    <h2>Metodología</h2>
+    <p class="sub">Cómo se construyeron las estimaciones por grupo y región.</p>
+    <div class="metgrid">
+      <div>
+        <h3>No analizamos personas</h3>
+        <p>Los datos están agrupados por mesa y por local de votación, y las variables censales describen el entorno territorial de cada local. Deducir cómo votó cada persona desde estos agregados sería caer en una falacia ecológica. Los resultados describen tendencias de grupos y territorios.</p>
+        <h3>Datos</h3>
+        <p>Votos y descripción de votantes por sexo, edad y nacionalidad de 40.473 mesas del SERVEL (segunda vuelta del 14 de diciembre de 2025, sin voto en el extranjero), unidos al Censo 2024 del distrito censal de cada uno de los 3.142 locales. Los porcentajes se calculan sobre votos válidos.</p>
+      </div>
+      <div>
+        <h3>Inferencia ecológica</h3>
+        <p>Parte de la regresión ecológica de Goodman y permite que el apoyo de cada grupo varíe por contexto local y por región. La votación de Kast en cada unidad se modela como el promedio de los grupos que la componen, con un efecto propio del contexto y una diferencia por grupo que se ajusta parcialmente hacia el patrón nacional.</p>
+        <p>Para sexo, edad y nacionalidad se comparan mesas de un mismo local. Para educación, empleo, rubros y religión se comparan locales de una misma comuna. Las estimaciones reproducen el resultado real de cada región con una diferencia máxima de 0,07 puntos.</p>
+      </div>
+      <div>
+        <h3>Grupos territoriales</h3>
+        <p>Déficit habitacional y élites ocupacionales muestran votación observada, no inferida. Las zonas con más y menos déficit son los tercios extremos de locales de cada región. Las élites son el tercio de locales con más directivos y profesionales de cada región, dividido según cuántos directivos hay por profesional.</p>
+        <h3>Incertidumbre</h3>
+        <p>Intervalos de 90% con 40 réplicas bootstrap que remuestrean locales o comunas dentro de cada región. Hay empate técnico cuando el intervalo cruza el 50%.</p>
+      </div>
+    </div>
+    <p class="refs">Agnew (1996); Goodman (1953); King (1997); Calvo y Escolar (2003); Sonnleitner (2013); Forest (2017); Fotheringham, Oshan y Li (2024).</p>
+    <div class="downloads">
+      <a class="btn" href="assets/MapasElectorales_2V2025_metodologia.pdf" target="_blank" rel="noopener">Metodología completa (PDF)</a>
+      <a class="btn" href="assets/MapasElectorales_2V2025_estimaciones_por_grupo.xlsx">Estimaciones por grupo y región (Excel)</a>
+      <a class="btn" href="data/estimaciones.csv">Estimaciones (CSV)</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Fuente: SERVEL (segunda vuelta del 14 de diciembre de 2025, por mesa), INE (Censo 2024) y Encuesta CEP N° 97.</span>
+    <span>Autor: Vicente Inostroza · <a href="https://www.instagram.com/vicenteinostroza/" target="_blank" rel="noopener">@vicenteinostroza</a> en Instagram · @ViceInostroza en X</span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data/datos.js"></script>
+<script>
+(function () {
+  const D = window.DATOS, EST = D.estimaciones, GEO = D.regiones;
+  const KAST = '#08306B', JARA = '#980043';
+  const loc = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['$', '']});
+  const f1 = loc.format(',.1f'), f0 = loc.format(',.0f');
+  const pct = (v) => (v == null || v === '' || isNaN(+v)) ? '—' : f1(+v) + '%';
+  const color = (k) => { const v = k >= 50 ? k : 100 - k; const p = k >= 50 ? ['#6BAED6', '#2171B5', '#08306B'] : ['#DF65B0', '#DD1C77', '#980043']; return v < 55 ? p[0] : v < 60 ? p[1] : p[2]; };
+  const ids = Array.from(new Set(EST.map((r) => r.escenario_id)));
+  const nat = (id) => EST.find((r) => r.escenario_id === id && String(r.region_cod) === 'CL');
+  const regs = (id) => EST.filter((r) => r.escenario_id === id && String(r.region_cod) !== 'CL');
+  const RES = ids.map((id) => { const n = nat(id), rs = regs(id); return {id, dimension: n.dimension, escenario: n.escenario, kast: +n.kast_pct, jara: +n.jara_pct,
+    rk: rs.filter((r) => +r.kast_pct >= 50).length, rj: rs.filter((r) => +r.kast_pct < 50).length, emp: rs.filter((r) => r.empate === 'sí').length}; });
+  const real = new Map(regs('real').map((r) => [String(r.region_cod), +r.kast_pct]));
+  let esc = (location.hash || '').slice(1); if (!ids.includes(esc)) esc = 'real';
+  const feats = GEO.features.map((f) => { const g = {type: 'Feature', properties: f.properties, geometry: f.geometry};
+    if (d3.geoArea(g) > 2 * Math.PI) g.geometry = {type: g.geometry.type, coordinates: g.geometry.coordinates.map((p) => p.map((r) => r.slice().reverse()))}; return g; });
+
+  const cv = (ind) => { const r = D.contexto.find((x) => x.indicador === ind); return r ? +r.valor : null; };
+  document.getElementById('votos').textContent = f0(cv('votos_kast'));
+  document.getElementById('aprob').textContent = cv('aprobacion_cep');
+
+  const sel = document.getElementById('esc');
+  d3.group(RES, (r) => r.dimension).forEach((rs, dim) => {
+    const og = document.createElement('optgroup'); og.label = dim;
+    rs.forEach((r) => og.appendChild(new Option(r.escenario, r.id))); sel.appendChild(og);
+  });
+  sel.onchange = () => set(sel.value);
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const i = ids.indexOf(esc); set(ids[(i + (+b.dataset.step) + ids.length) % ids.length]);
+  }));
+  function set(id) { esc = id; history.replaceState(null, '', '#' + id); draw(); }
+
+  function take() {
+    const r = RES.find((x) => x.id === esc), n = nat(esc), el = document.getElementById('take');
+    el.replaceChildren();
+    const add = (t, cls) => { const s = document.createElement(cls ? 'b' : 'span'); if (cls) s.className = cls; s.textContent = t; el.appendChild(s); };
+    if (esc === 'real') {
+      add('En la elección real, Kast obtuvo '); add(pct(r.kast), 'k'); add(' de los votos válidos emitidos en Chile y Jara '); add(pct(r.jara), 'j');
+      add('. Kast ganó en '); add(String(r.rk), ' '); add(' de las 16 regiones.');
+    } else {
+      add('Si solo votara el grupo «' + r.escenario + '», Kast obtendría '); add(pct(r.kast), 'k'); add(' y Jara '); add(pct(r.jara), 'j');
+      add(' en Chile. Kast ganaría en '); add(String(r.rk), ' '); add(' regiones y Jara en '); add(String(r.rj), ' ');
+      add(r.emp ? ', con ' + r.emp + (r.emp === 1 ? ' región' : ' regiones') + ' en empate técnico.' : '.');
+    }
+    document.getElementById('fuente').textContent = n.fuente + '.';
+  }
+
+  function mapa() {
+    const el = document.getElementById('mapa');
+    const by = new Map(regs(esc).map((r) => [String(r.region_cod), r]));
+    const COLS = [[15, 1, 2, 3], [4, 5, 13, 6, 7, 16, 8, 9, 14, 10], [11, 0, 12]], NAMES = ['Norte', 'Centro y sur', 'Austral'];
+    const w = Math.max(280, el.clientWidth), gap = 10, top = 22, cw = (w - 2 * gap) / 3, H = Math.min(760, Math.max(420, w * 1.25));
+    const sets = COLS.map((cs) => ({type: 'FeatureCollection', features: feats.filter((f) => cs.includes(+f.properties.code))}));
+    const proj = sets.map(() => d3.geoTransverseMercator().rotate([71, 0]));
+    let s = Infinity; sets.forEach((fc, i) => { proj[i].fitExtent([[0, 0], [cw, H]], fc); s = Math.min(s, proj[i].scale()); });
+    let hmax = 0;
+    sets.forEach((fc, i) => { const p = proj[i].scale(s).translate([0, 0]); const b = d3.geoPath(p).bounds(fc);
+      p.translate([i * (cw + gap) + (cw - (b[1][0] - b[0][0])) / 2 - b[0][0], top - b[0][1]]); hmax = Math.max(hmax, b[1][1] - b[0][1]); });
+    const svg = d3.create('svg').attr('width', w).attr('height', hmax + top + 8).attr('role', 'img')
+      .attr('aria-label', 'Mapa de Chile por región con el ganador estimado' + (esc === 'real' ? '' : ' si solo votara el grupo ' + nat(esc).escenario));
+    svg.append('defs').append('pattern').attr('id', 'hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)')
+      .append('rect').attr('width', 2.2).attr('height', 6).attr('fill', 'rgba(255,255,255,0.8)');
+    NAMES.forEach((t, i) => svg.append('text').attr('x', i * (cw + gap) + 2).attr('y', 12).attr('font-size', 11).attr('fill', '#555').attr('font-weight', 600).text(t.toUpperCase()));
+    [0, 1, 2].forEach((i) => svg.append('rect').attr('x', i * (cw + gap) - (i ? gap / 2 : 0)).attr('y', top - 4).attr('width', cw + (i ? gap : gap / 2)).attr('height', hmax + 8).attr('fill', 'none').attr('stroke', '#111').attr('stroke-width', 1.2));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+    const show = (ev, f) => {
+      const code = String(f.properties.code), r = by.get(code); if (!r) { tip.hidden = true; return; }
+      const box = el.getBoundingClientRect(); tip.replaceChildren();
+      const line = (t, b) => { const d = document.createElement(b ? 'strong' : 'div'); d.textContent = t; tip.appendChild(d); };
+      line(r.region, true); line('Kast ' + pct(r.kast_pct) + ' · Jara ' + pct(r.jara_pct));
+      if (r.ic_bajo != null && r.ic_bajo !== '') line('Intervalo de 90% para Kast ' + pct(r.ic_bajo) + ' a ' + pct(r.ic_alto));
+      if (r.empate === 'sí') line('Empate técnico');
+      if (esc !== 'real') line('Resultado real, Kast ' + pct(real.get(code)));
+      tip.hidden = false;
+      tip.style.left = Math.min(Math.max(4, ev.clientX - box.left + 12), w - 190) + 'px'; tip.style.top = Math.max(0, ev.clientY - box.top - 10) + 'px';
+    };
+    sets.forEach((fc, i) => {
+      const path = d3.geoPath(proj[i]), g = svg.append('g');
+      g.selectAll('path.f').data(fc.features).join('path').attr('class', 'f').attr('d', path)
+        .attr('fill', (f) => { const r = by.get(String(f.properties.code)); return r ? color(+r.kast_pct) : '#e6e6e6'; })
+        .attr('stroke', '#111').attr('stroke-width', 0.6)
+        .on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; });
+      g.selectAll('path.h').data(fc.features.filter((f) => { const r = by.get(String(f.properties.code)); return r && r.empate === 'sí'; }))
+        .join('path').attr('class', 'h').attr('d', path).attr('fill', 'url(#hatch)').attr('pointer-events', 'none');
+    });
+    el.replaceChildren(svg.node(), tip);
+  }
+
+  function puntos() {
+    const el = document.getElementById('puntos');
+    const rows = regs(esc).sort((a, b) => +a.orden - +b.orden);
+    const w = Math.max(280, el.clientWidth), rowH = 26, top = 24;
+    const vals = rows.flatMap((r) => [+r.kast_pct, r.ic_bajo == null ? +r.kast_pct : +r.ic_bajo, r.ic_alto == null ? +r.kast_pct : +r.ic_alto, real.get(String(r.region_cod))]);
+    const lo = Math.max(0, Math.floor((Math.min(40, d3.min(vals)) - 2) / 10) * 10), hi = Math.min(100, Math.ceil((Math.max(60, d3.max(vals)) + 2) / 10) * 10);
+    const svg = d3.create('svg').attr('width', w).attr('height', top + rows.length * rowH + 6).attr('role', 'img').attr('aria-label', 'Votación estimada de Kast por región, de norte a sur');
+    const names = svg.append('g').selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (d, i) => top + i * rowH + rowH / 2 + 4).attr('font-size', 12).attr('fill', '#111').text((d) => d.region);
+    el.replaceChildren(svg.node());
+    let mw = 0; names.each(function () { mw = Math.max(mw, this.getComputedTextLength()); });
+    const x = d3.scaleLinear().domain([lo, hi]).range([Math.ceil(mw) + 10, w - 50]);
+    const ax = svg.insert('g', ':first-child'), ticks = d3.range(lo, hi + 1, 10);
+    ax.selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', top - 4).attr('y2', top + rows.length * rowH).attr('stroke', (d) => d === 50 ? '#111' : '#e3e3e3');
+    ax.selectAll('text').data(ticks).join('text').attr('x', x).attr('y', 12).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#555').text((d) => d + '%');
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH + rowH / 2})`);
+    const c = (d) => +d.kast_pct >= 50 ? KAST : JARA;
+    g.filter((d) => d.ic_bajo != null && d.ic_bajo !== '').append('line').attr('x1', (d) => x(+d.ic_bajo)).attr('x2', (d) => x(+d.ic_alto)).attr('stroke', c).attr('stroke-opacity', 0.35).attr('stroke-width', 5).attr('stroke-linecap', 'round');
+    g.append('line').attr('x1', (d) => x(real.get(String(d.region_cod)))).attr('x2', (d) => x(real.get(String(d.region_cod)))).attr('y1', -8).attr('y2', 8).attr('stroke', '#777').attr('stroke-width', 2);
+    g.append('circle').attr('cx', (d) => x(+d.kast_pct)).attr('r', 5.5).attr('fill', c).attr('stroke', '#fff').attr('stroke-width', 1.5);
+    g.append('text').attr('x', w - 2).attr('y', 4).attr('text-anchor', 'end').attr('font-size', 12).attr('font-weight', 600).attr('fill', c).text((d) => f1(+d.kast_pct) + '%');
+  }
+
+  function tabla() {
+    const tb = document.getElementById('tabla');
+    tb.replaceChildren(...RES.map((r) => {
+      const tr = document.createElement('tr'); if (r.id === esc) tr.className = 'on';
+      [[r.dimension, 'dim'], [r.escenario, ''], [pct(r.kast), 'n k'], [pct(r.jara), 'n j'], [String(r.rk), 'n'], [String(r.rj), 'n'], [String(r.emp), 'n']]
+        .forEach(([t, cl]) => { const td = document.createElement('td'); td.textContent = t; if (cl) td.className = cl; tr.appendChild(td); });
+      tr.addEventListener('click', () => { set(r.id); window.scrollTo({top: 0, behavior: 'smooth'}); });
+      return tr;
+    }));
+  }
+
+  function draw() { sel.value = esc; take(); mapa(); puntos(); tabla(); }
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { mapa(); puntos(); }, 150); });
+  draw();
+})();
+</script>
+</body>
+</html>
